@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ground Floor Casting Estimate</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<button onclick="downloadPDF()" class="pdf-btn">
+Download Estimate (PDF)
+</button>
+
+<div id="estimate">
+
+<h1>ESTIMATE FOR GROUND FLOOR CASTING</h1>
+
+<div class="note">
+<p><strong>Note:</strong></p>
+<ul>
+<li>Drum renting: 1 drum costing GH₵50 each.</li>
+<li>Water: Each drum costs GH₵100.</li>
+<li>Cement one costs GH₵90 each.</li>
+</ul>
+</div>
+
+<table id="estimateTable">
+
+<thead>
+<tr>
+<th>Materials</th>
+<th>Quantities</th>
+<th>Cost (GH₵)</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Stones</td>
+<td>1 Trip</td>
+<td class="price">3000</td>
+</tr>
+
+<tr>
+<td>Smooth Sand</td>
+<td>1 Trip</td>
+<td class="price">2500</td>
+</tr>
+
+<tr>
+<td>Board</td>
+<td>15 Pieces</td>
+<td class="price">2250</td>
+</tr>
+
+<tr>
+<td>Board Transport</td>
+<td>-</td>
+<td class="price">200</td>
+</tr>
+
+<tr>
+<td>Nails 3 Inches</td>
+<td>1 Box</td>
+<td class="price">60</td>
+</tr>
+
+<tr>
+<td>Nails 4 Inches</td>
+<td>1 Box</td>
+<td class="price">60</td>
+</tr>
+
+<tr>
+<td>Rubber</td>
+<td>1 Bundle</td>
+<td class="price">1000</td>
+</tr>
+
+<tr>
+<td>Dr. Fixit</td>
+<td>1 Container</td>
+<td class="price">750</td>
+</tr>
+
+<tr>
+<td>Drum Renting</td>
+<td>2</td>
+<td class="price">100</td>
+</tr>
+
+<tr>
+<td>Water</td>
+<td>6 Drums</td>
+<td class="price">600</td>
+</tr>
+
+<tr>
+<td>Machine Transport</td>
+<td>-</td>
+<td class="price">300</td>
+</tr>
+
+<tr>
+<td>Machine Fee</td>
+<td>-</td>
+<td class="price">500</td>
+</tr>
+
+<tr>
+<td>Cement 42.5</td>
+<td>50 Bags</td>
+<td class="price">4500</td>
+</tr>
+
+<tr>
+<td>Cement Transport</td>
+<td>-</td>
+<td class="price">250</td>
+</tr>
+
+</tbody>
+
+<tfoot>
+<tr>
+<td colspan="2"><strong>Total Cost</strong></td>
+<td id="total"></td>
+</tr>
+</tfoot>
+
+</table>
+
+<div class="workmanship">
+
+<h2>Workmanship</h2>
+
+<table>
+
+<tr>
+<th>Service</th>
+<th>Description</th>
+<th>Cost (GH₵)</th>
+</tr>
+
+<tr>
+<td>Carpenter Workmanship</td>
+<td>Formwork and support for casting</td>
+<td class="workprice">500</td>
+</tr>
+
+<tr>
+<td>Mason Workmanship</td>
+<td>Mixing and casting of concrete</td>
+<td class="workprice">4500</td>
+</tr>
+
+<tr>
+<td colspan="2"><strong>Total Workmanship</strong></td>
+<td id="worktotal"></td>
+</tr>
+
+</table>
+
+</div>
+
+<h2>Project Summary</h2>
+
+<p>Total Materials: <span id="materialTotal"></span></p>
+
+<p>Total Workmanship: <span id="workTotalDisplay"></span></p>
+
+<h3>Total Project Cost: <span id="grandTotal"></span></h3>
+
+</div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+let prices = document.querySelectorAll(".price");
+let total = 0;
+
+prices.forEach(function(item){
+
+total += parseFloat(item.textContent);
+
+});
+
+document.getElementById("total").textContent =
+"GH₵ " + total.toLocaleString();
+
+document.getElementById("materialTotal").textContent =
+"GH₵ " + total.toLocaleString();
+
+let workPrices = document.querySelectorAll(".workprice");
+let workTotal = 0;
+
+workPrices.forEach(function(item){
+
+workTotal += parseFloat(item.textContent);
+
+});
+
+document.getElementById("worktotal").textContent =
+"GH₵ " + workTotal.toLocaleString();
+
+document.getElementById("workTotalDisplay").textContent =
+"GH₵ " + workTotal.toLocaleString();
+
+let grandTotal = total + workTotal;
+
+document.getElementById("grandTotal").textContent =
+"GH₵ " + grandTotal.toLocaleString();
+
+}
+
+function downloadPDF(){
+
+const element = document.getElementById("estimate");
+
+html2pdf()
+.from(element)
+.save("Ground_Floor_Estimate.pdf");
+
+}
+
+</script>
+
+</body>
+</html>
